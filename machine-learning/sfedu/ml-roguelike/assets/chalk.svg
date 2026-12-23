@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="144" viewBox="0 0 600 144">
+  <g fill="#b3ddfc" shape-rendering="crispEdges">
+    <g id="branch">
+      <path d="M22 19h2v13h3v11h3v8h4v8h4v6h5v6h5v5h5v5h6v4h7v4h8v4h11v3h15v3H82v-3H72v-4h-9v-4h-7v-4h-6v-5h-5v-5h-5v-6h-5v-6h-4v-8h-4v-8h-3V35h-2Z"/>
+      <path d="M22 37h-4v-4h-4v-6h-3V16h4v4h4v5h3ZM26 51h-5v-3h-5v-4h-4v-4H9v-7h4v3h5v3h4v5h4ZM34 65h-8v-3h-6v-3h-5v-4h-4v-5h7v2h5v3h5v4h5ZM44 78H33v-2h-6v-3h-5v-3h-4v-4h9v2h7v3h6v3h4ZM57 87v2H42v-2h-7v-3h-5v-3h14v1h6v2h5ZM73 95v2h-6v2H53v-2h-7v-2h-4v-2h7v-2h12v2h7v2ZM94 100v2h-7v3H73v-2h-9v-2h7v-2h17v1Z"/>
+      <path d="M27 42v-9h2v-6h3v-4h3v10h-2v5h-3v4ZM33 56v-9h2v-5h3v-5h3v12h-2v4h-3v3ZM40 67V56h3v-5h4v12h-3v4ZM51 78V67h2v-8h3v4h2v9h-3v6ZM66 87h-4V73h4v4h3v8ZM83 94h-6V82h3v3h4v6h3v3Z"/>
+      <path d="M109 97h42v2h-42ZM161 93h3v3h3v4h-3v3h-3v-3h-3v-4h3Z"/>
+    </g>
+    <use href="#branch" transform="translate(600 0) scale(-1 1)"/>
+  </g>
+</svg>

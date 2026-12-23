@@ -48,8 +48,10 @@ def _(F, math, nn, torch):
             self.fc1 = nn.Linear(d_in, width, bias=False)
             self.fc2 = nn.Linear(width, width, bias=False)
             self.fc3 = nn.Linear(width, 1, bias=False)
+        
             self.s1 = math.sqrt(d_in) if ntk else 1
             self.s2 = math.sqrt(width) if ntk else 1
+        
             nn.init.normal_(self.fc1.weight, std=1 if ntk else 1 / math.sqrt(d_in))
             nn.init.normal_(self.fc2.weight, std=1 if ntk else 1 / math.sqrt(width))
             nn.init.normal_(self.fc3.weight, std=1 if ntk else 1 / width)
@@ -71,6 +73,7 @@ def _(F, math, nn, torch):
             {"params": model.fc3.parameters(), "lr": lr / width},
         ])
         return model, optimizer
+
     return SGDMLP, make_sgd
 
 
@@ -114,6 +117,7 @@ def _(F, pd, torch, widths):
                     delta = {k: (v - initial[k]).abs().mean().item() for k, v in current.items()}
                     rows.append({"n": width, "t": t, **delta})
         return pd.DataFrame(rows).groupby(["t", "n"]).mean().reset_index()
+
     return coordinate_check, train_step
 
 
@@ -139,6 +143,7 @@ def _(mo, np, pd, plt, widths):
         fig.tight_layout()
         plt.show()
         return mo.md(pd.DataFrame(rows).to_markdown(index=False, floatfmt=".3f"))
+
     return (plot_check,)
 
 
@@ -190,6 +195,7 @@ def _(F, math, nn, torch):
             {"params": model.fc3.parameters(), "lr": base_lr / width},
         ], weight_decay=0.0)
         return model, optimizer
+
     return BuggyMuPMLP, buggy_adam
 
 
@@ -250,6 +256,7 @@ def _(BuggyMuPMLP, F, math, nn, torch):
             ]
         optimizer = torch.optim.AdamW(groups, lr=base_lr, eps=1e-12, weight_decay=0.0)
         return model, optimizer
+
     return (make_adam,)
 
 
@@ -269,7 +276,18 @@ def _(mo):
 
 
 @app.cell
-def _(F, X_test, X_train, d, make_adam, np, torch, train_step, y_test, y_train):
+def _(
+    F,
+    X_test,
+    X_train,
+    d,
+    make_adam,
+    np,
+    torch,
+    train_step,
+    y_test,
+    y_train,
+):
     @torch.no_grad()
     def scores(model):
         train = F.mse_loss(model(X_train)[0], y_train).item()
@@ -292,6 +310,7 @@ def _(F, X_test, X_train, d, make_adam, np, torch, train_step, y_test, y_train):
         if not np.isfinite(train + test):
             return np.nan, np.nan, None, w0
         return train, test, model.fc1.weight.detach() - w0, w0
+
     return fit_adam, scores
 
 
@@ -352,6 +371,7 @@ def _(SGDMLP, X_train, d, pd, scores, torch, train_step, y_train):
                     break
             train_step(model, optimizer, X_train, y_train)
         return pd.DataFrame(history), model.fc1.weight.detach() - w0, w0
+
     return (fit_ntk,)
 
 
